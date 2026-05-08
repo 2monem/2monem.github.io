@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelmonem Mohamed | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-2: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --line: #334155;
+      --accent: #38bdf8;
+      --accent-2: #7dd3fc;
+      --shadow: rgba(0, 0, 0, 0.28);
+    }
+
+    body.light {
+      --bg: #f8fafc;
+      --bg-2: #e2e8f0;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #334155;
+      --soft: #64748b;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-2: #0ea5e9;
+      --shadow: rgba(2, 132, 199, 0.14);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    body.light nav {
+      background: rgba(248, 250, 252, 0.86);
+    }
+
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .theme-toggle {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--card);
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.22), transparent 38%),
+        linear-gradient(135deg, var(--bg), var(--bg-2));
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--accent-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.9rem, 7vw, 5.2rem);
+      line-height: 1.05;
+      margin-bottom: 15px;
+      letter-spacing: -2px;
+    }
+
+    .hero-text h2 {
+      color: var(--accent);
+      font-size: 1.55rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 650px;
+      font-size: 1.05rem;
+    }
+
+    .btns {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.28s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #0f172a;
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.22);
+    }
+
+    .primary:hover {
+      background: var(--accent-2);
+      transform: translateY(-3px);
+    }
+
+    .secondary {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .secondary:hover {
+      background: var(--accent);
+      color: #0f172a;
+      transform: translateY(-3px);
+    }
+
+    .card {
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      padding: 32px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 80px var(--shadow);
+    }
+
+    .profile-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px -80px auto auto;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    .avatar {
+      width: 115px;
+      height: 115px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      color: white;
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.2);
+    }
+
+    .card h3 {
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+
+    .contact-item {
+      margin-bottom: 14px;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .contact-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      font-size: 2.35rem;
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: -0.6px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--soft);
+      margin-bottom: 40px;
+    }
+
+    .about p {
+      max-width: 860px;
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 18px;
+    }
+
+    .skill {
+      background: var(--card);
+      padding: 18px;
+      text-align: center;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 12px 30px var(--shadow);
+    }
+
+    .skill:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    .project {
+      background: var(--card);
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      transition: 0.3s ease;
+      box-shadow: 0 18px 55px var(--shadow);
+    }
+
+    .project:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+    }
+
+    .project-image {
+      height: 185px;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.28)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 10px, transparent 10px 20px);
+      color: var(--text);
+      font-weight: 800;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project h3 { margin-bottom: 10px; }
+
+    .project p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .project span {
+      color: var(--accent);
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .project ul {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .mini-title {
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 820px) {
+      .nav-links a { display: none; }
+      .hero { padding: 45px 0; }
+      .card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">Abdelmonem<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <button class="theme-toggle" onclick="toggleTheme()">☀️ / 🌙</button>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="container hero">
+
+    <div class="hero-text reveal">
+      <div class="badge">Available for Junior Front-End Opportunities</div>
+      <h1>Abdelmonem Mohamed</h1>
+      <h2>Junior Front-End Developer</h2>
+
+      <p>
+        Computer Science graduate focused on building responsive, modern, and user-friendly web interfaces using React.js, JavaScript, HTML, and CSS.
+      </p>
+
+      <div class="btns">
+        <a href="mailto:monemmohamed239@gmail.com" class="btn primary">Contact Me</a>
+        <a href="Abdelmonem-Mohamed-CV.pdf" class="btn secondary" download>Download CV</a>
+        <a href="https://github.com/2monem" target="_blank" class="btn secondary">GitHub</a>
+      </div>
+    </div>
+
+    <div class="card profile-card reveal">
+      <div class="avatar">AM</div>
+      <h3>Contact Information</h3>
+
+      <div class="contact-item">📍 Cairo, Egypt</div>
+      <div class="contact-item">📞 (+20) 1204533355</div>
+      <div class="contact-item">✉️ <a href="mailto:monemmohamed239@gmail.com">monemmohamed239@gmail.com</a></div>
+      <div class="contact-item">🔗 <a href="https://www.linkedin.com/in/abdelmonem-mohamed-958524357/" target="_blank">LinkedIn Profile</a></div>
+      <div class="contact-item">💻 <a href="https://github.com/2monem" target="_blank">github.com/2monem</a></div>
+    </div>
+
+  </div>
+</header>
+
+<section class="about reveal" id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">Clean interfaces, responsive layouts, and continuous learning.</p>
+
+    <p>
+      I am passionate about front-end development and creating clean, modern, and responsive web applications. I enjoy transforming ideas into functional interfaces and continuously improving my technical and problem-solving skills. My goal is to join a professional team where I can grow, build real-world products, and contribute to high-quality user experiences.
+    </p>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-subtitle">Main technologies and tools I work with.</p>
+
+    <div class="skills-grid">
+      <div class="skill">HTML5</div>
+      <div class="skill">CSS3</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React.js</div>
+      <div class="skill">Responsive Design</div>
+      <div class="skill">Flexbox</div>
+      <div class="skill">CSS Grid</div>
+      <div class="skill">Git & GitHub</div>
+      <div class="skill">VS Code</div>
+      <div class="skill">Python</div>
+      <div class="skill">C++</div>
+      <div class="skill">SQL</div>
+      <div class="skill">Clean Code</div>
+      <div class="skill">Problem Solving</div>
+      <div class="skill">UI Basics</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-subtitle">Selected work and practice projects.</p>
+
+    <div class="projects-grid">
+
+      <div class="project">
+        <div class="project-image">GraphSphere<br>Project Screenshot</div>
+        <div class="project-content">
+          <h3>GraphSphere</h3>
+          <span>React.js • JavaScript • AI Concepts</span>
+          <p>A web-based knowledge management project focused on organizing information in an interactive structure.</p>
+          <ul>
+            <li>Built responsive UI components.</li>
+            <li>Improved user experience and accessibility.</li>
+            <li>Focused on clean layout structure.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-image">Responsive Interfaces<br>Project Screenshot</div>
+        <div class="project-content">
+          <h3>Responsive Web Interfaces</h3>
+          <span>HTML • CSS • JavaScript</span>
+          <p>Responsive landing pages and modern web sections using front-end technologies.</p>
+          <ul>
+            <li>Used Flexbox and CSS Grid.</li>
+            <li>Created layouts for different screen sizes.</li>
+            <li>Focused on readable and clean code.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-image">React Components<br>Project Screenshot</div>
+        <div class="project-content">
+          <h3>React Components Practice</h3>
+          <span>React.js • JavaScript</span>
+          <p>Reusable UI component practice for scalable front-end applications.</p>
+          <ul>
+            <li>Created reusable React components.</li>
+            <li>Practiced props and state management.</li>
+            <li>Improved code maintainability.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="container">
+    <h2 class="section-title">Education & Training</h2>
+    <p class="section-subtitle">Academic background and relevant training.</p>
+
+    <div class="education-grid">
+      <div class="card">
+        <p class="mini-title">Education</p>
+        <h3>Bachelor of Computer Science</h3>
+        <p class="contact-item">CHI — Cairo, Egypt</p>
+        <p class="contact-item">Graduation Year: 2026</p>
+        <p class="contact-item"><strong>Specialization:</strong> Front-End Development</p>
+        <p class="contact-item"><strong>Graduation Project:</strong> GraphSphere</p>
+      </div>
+
+      <div class="card">
+        <p class="mini-title">Training</p>
+        <h3>Artificial Intelligence Course</h3>
+        <p class="contact-item">University Training — CHI</p>
+        <p class="contact-item">
+          Studied basic AI concepts and their applications in modern software systems, with awareness of how AI can support intelligent applications and user-focused products.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Abdelmonem Mohamed — Portfolio Website
+  </div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+    const isLight = document.body.classList.contains('light');
+    localStorage.setItem('portfolioTheme', isLight ? 'light' : 'dark');
+  }
+
+  const savedTheme = localStorage.getItem('portfolioTheme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light');
+  }
+
+  const revealElements = document.querySelectorAll('.reveal');
+
+  function revealOnScroll() {
+    revealElements.forEach((element) => {
+      const windowHeight = window.innerHeight;
+      const elementTop = element.getBoundingClientRect().top;
+      const revealPoint = 120;
+
+      if (elementTop < windowHeight - revealPoint) {
+        element.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+</script>
+
+</body>
+</html>
